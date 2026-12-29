@@ -1,39 +1,130 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LedgerTalk</title>
-<meta name="description" content="LedgerTalk is an AI bookkeeping assistant for students, with natural-language expense tracking and spending insights.">
-<style>
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:#17202a;background:#f7f9fb}
-main{max-width:760px;margin:0 auto;padding:72px 24px}
-h1{font-size:48px;margin:0 0 12px}
-.tagline{font-size:22px;color:#345;line-height:1.5}
-.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:24px;margin:24px 0}
-a{color:#0969da}
-footer{color:#667;margin-top:40px}
-</style>
-</head>
-<body>
-<main>
-<h1>LedgerTalk</h1>
-<p class="tagline">An AI bookkeeping assistant for students.</p>
-<section class="card">
-<h2>What LedgerTalk does</h2>
-<p>LedgerTalk helps students keep track of everyday spending without spreadsheets or complicated forms. Just describe an expense in natural language, and LedgerTalk records it for you.</p>
-<ul>
-<li><strong>Natural-language expense tracking</strong> — log spending by simply saying or typing what you bought.</li>
-<li><strong>Spending insights</strong> — see where your money goes and spot patterns in your budget.</li>
-<li><strong>Built for student life</strong> — designed around the way students actually spend, from meals and transport to study materials.</li>
-</ul>
-</section>
-<section class="card">
-<h2>Get in touch</h2>
-<p>Email: <a href="mailto:hi@xinyiyh.xyz">hi@xinyiyh.xyz</a></p>
-<p>GitHub: <a href="https://github.com/lisirr220528-cmd/ledgertalk">github.com/lisirr220528-cmd/ledgertalk</a></p>
-</section>
-<footer>LedgerTalk</footer>
-</main>
-</body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LedgerTalk — Student Expense Agent</title>
+    <meta name="description" content="An open agentic website where a student ledger can be read and updated by agents running in the browser.">
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./js/app.js"></script>
+    <script type="module" src="./js/demo.js"></script>
+    <script type="module" src="./js/inspector.js"></script>
+    <script type="module" src="./site.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <p class="eyebrow">Open Agentic Web · student money</p>
+        <h1>LedgerTalk</h1>
+        <p class="lede">A student expense ledger that people and agents can use on the same page. The agent network is published as JSON and runs in your browser. You choose the model and the key.</p>
+      </div>
+      <nav aria-label="On this page">
+        <a href="#ledger">Ledger</a>
+        <a href="#demo">Try without a key</a>
+        <a href="#assistant">Assistant</a>
+        <a href="#inspect">Published network</a>
+        <a href="./campus-aid/">Campus Aid Desk</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="ledger" aria-labelledby="ledger-heading">
+        <div class="section-head">
+          <h2 id="ledger-heading">This month’s ledger</h2>
+          <p id="month-label" class="muted"></p>
+        </div>
+        <div class="stats">
+          <article><p>Monthly budget</p><strong id="stat-budget"></strong></article>
+          <article><p>Spent</p><strong id="stat-spent"></strong></article>
+          <article><p>Remaining</p><strong id="stat-left"></strong></article>
+          <article><p>Top category</p><strong id="stat-top"></strong></article>
+        </div>
+        <div class="split">
+          <div>
+            <h3>By category</h3>
+            <div id="bars" class="bars"></div>
+          </div>
+          <form id="expense-form" class="card">
+            <h3>Add an expense</h3>
+            <label>Amount <input id="amount" name="amount" type="number" min="0.01" step="0.01" required></label>
+            <label>Category <select id="category" name="category"></select></label>
+            <label>Date <input id="expense-date" name="date" type="date" required></label>
+            <label>Note <input id="note" name="note" maxlength="120" placeholder="Lunch, metro, books…"></label>
+            <button class="primary" type="submit">Save expense</button>
+            <p id="form-error" class="error" hidden></p>
+          </form>
+        </div>
+        <div class="toolbar">
+          <form id="budget-form">
+            <label>Monthly budget <input id="budget-input" type="number" min="0" step="0.01"></label>
+            <button type="submit">Update budget</button>
+          </form>
+          <label>Currency <select id="currency"></select></label>
+          <button id="export-csv" type="button">Export CSV</button>
+          <button id="restore-sample" type="button">Restore sample</button>
+          <button id="clear-ledger" type="button">Clear expenses</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Id</th><th>Date</th><th>Amount</th><th>Category</th><th>Note</th><th></th></tr></thead>
+            <tbody id="expense-body"></tbody>
+          </table>
+        </div>
+        <p class="muted">Sample data is stored only in this browser. Changing the currency changes the label, not the amounts.</p>
+      </section>
+
+      <section id="demo" aria-labelledby="demo-heading">
+        <h2 id="demo-heading">Try the ledger actions without a key</h2>
+        <p>This harness is for judges and visitors who do not have a model key. It calls the same ledger functions the agent actions call, and it asks before it changes anything. It is not a language model. The assistant below is the spec runtime.</p>
+        <div class="chips">
+          <button type="button" data-demo="Show this month summary">Summary</button>
+          <button type="button" data-demo="List expenses">List expenses</button>
+          <button type="button" data-demo="Add 32 food for lunch">Add 32 food</button>
+          <button type="button" data-demo="Set budget to 2000">Set budget 2000</button>
+          <button type="button" data-demo="Delete e3">Delete e3</button>
+          <button type="button" data-demo="What campus aid is available?">Campus aid</button>
+        </div>
+        <form id="demo-form" class="demo-form">
+          <label class="sr" for="demo-input">Demo request</label>
+          <input id="demo-input" placeholder="Try: add 32 food for lunch" autocomplete="off">
+          <button class="primary" type="submit">Run</button>
+        </form>
+        <ol id="demo-log" class="demo-log" aria-live="polite"></ol>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask LedgerTalk</h2>
+        <p>Ask about spending, add an expense, or ask the Campus Aid Desk what support it lists. Messages and the ledger facts the assistant reads go to the LLM provider you choose. You confirm a change before it is saved.</p>
+        <p class="assistant-note">No key is stored by the site owner. A key you enter stays in this browser and is sent only to the model provider you select.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings" open>
+              <summary>AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+
+      <section id="inspect" aria-labelledby="inspect-heading">
+        <h2 id="inspect-heading">Published agent network</h2>
+        <p>These are the public files another agent site reads. Instructions are public by design. No API key belongs in them.</p>
+        <div id="network-graph" class="graph"></div>
+        <div class="inspect-bar">
+          <label>File <select id="inspect-file"></select></label>
+          <button id="inspect-refresh" type="button">Reload</button>
+        </div>
+        <p id="inspect-meta" class="muted"></p>
+        <pre id="inspect-out" class="inspect-out"></pre>
+      </section>
+    </main>
+    <footer>
+      <p>LedgerTalk student ledger · open-source agentic website · data stays in the browser</p>
+    </footer>
+  </body>
 </html>

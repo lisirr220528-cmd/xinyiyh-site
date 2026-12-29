@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Campus Aid Desk — partner agent site</title>
+    <link rel="stylesheet" href="../styles.css">
+    <script type="module" src="./site.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <p class="eyebrow">Partner agent site</p>
+        <h1>Campus Aid Desk</h1>
+        <p class="lede">A second published agent network. LedgerTalk can ask this desk about demo grants and deadlines. The catalog is public and contains no student records.</p>
+      </div>
+      <nav><a href="../">Back to LedgerTalk</a></nav>
+    </header>
+    <main>
+      <section>
+        <h2>Demo programs</h2>
+        <div id="programs" class="graph"></div>
+        <p class="muted" id="apply-note"></p>
+      </section>
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the Campus Aid Desk</h2>
+        <p>This assistant runs the published campus_aid network in your browser, with the model key you choose.</p>
+        <p id="assistant-status" role="status">Connecting the assistant…</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

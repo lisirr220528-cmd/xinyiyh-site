@@ -1,0 +1,64 @@
+{
+  "brand": "Campus Aid Desk",
+  "networks": [
+    {
+      "name": "campus_aid",
+      "front_man": "aid_desk",
+      "hocon": "./campus_aid.network.json",
+      "description": "List demo campus aid programs, amounts, deadlines, and eligibility.",
+      "sample_queries": [
+        "What campus aid is available?",
+        "When is the transit subsidy deadline?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This desk answers from its own catalog and does not call other sites."
+  },
+  "allowed_peers": [],
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "direct_byok": true
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_aid_catalog"
+    ]
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "campus_aid",
+        "front_man": "aid_desk",
+        "aliases": [
+          "campus_aid",
+          "aid_desk"
+        ],
+        "url": "campus_aid"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "campus_aid",
+    "front_man": "aid_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  }
+}

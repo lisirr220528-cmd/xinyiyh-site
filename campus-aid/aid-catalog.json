@@ -1,0 +1,35 @@
+{
+  "desk": "Campus Aid Desk",
+  "note": "Demo catalog for the hackathon MVP. Amounts and deadlines are examples, not an offer from a real university.",
+  "programs": [
+    {
+      "id": "meal",
+      "name": "Campus meal support",
+      "amount": "CNY 300 / month",
+      "deadline": "2027-01-20",
+      "eligibility": "Students who report food spending above 40% of their monthly budget."
+    },
+    {
+      "id": "books",
+      "name": "Textbook lending grant",
+      "amount": "Up to CNY 400 / term",
+      "deadline": "2027-02-01",
+      "eligibility": "Students buying required course books."
+    },
+    {
+      "id": "emergency",
+      "name": "Emergency bursary",
+      "amount": "Up to CNY 1500 once",
+      "deadline": "Rolling",
+      "eligibility": "Unexpected costs such as medical bills or travel home."
+    },
+    {
+      "id": "transit",
+      "name": "Transit pass subsidy",
+      "amount": "CNY 80 / month",
+      "deadline": "2027-01-15",
+      "eligibility": "Students commuting by metro or bus at least 12 days a month."
+    }
+  ],
+  "howToApply": "This desk only lists demo programs. It does not accept an application or collect personal documents."
+}

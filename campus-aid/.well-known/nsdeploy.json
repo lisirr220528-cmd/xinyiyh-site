@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "campus_aid",
+      "front_man": "aid_desk",
+      "aliases": [
+        "campus_aid",
+        "aid_desk"
+      ],
+      "url": "campus_aid"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

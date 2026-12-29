@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "student_ledger"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}
